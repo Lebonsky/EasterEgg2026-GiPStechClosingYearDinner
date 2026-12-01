@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="only light">
+  <meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
+  <meta name="google" content="notranslate">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bagliore</title>
+
+  <link rel="preload" href="fonts/EBGaramond-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+    @font-face {
+      font-family: "RiddleFont";
+      src: url("fonts/EBGaramond-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --background-color: #f4efe6;
+      --text-color: #2b2620;
+      color-scheme: only light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    /* Same color as the stage so letterbox bands are invisible */
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: var(--background-color);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "RiddleFont", serif;
+      font-synthesis: none;
+      font-kerning: normal;
+      font-variant-ligatures: none; /* keep "fi" in "fiNali" as two glyphs */
+      text-transform: none;
+      hyphens: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: var(--text-color);
+    }
+
+    /* Fixed design canvas: everything authored in px against 390x844 */
+    #stage {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 390px;
+      height: 844px;
+      transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
+      transform-origin: center center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--background-color);
+      overflow: hidden;
+      visibility: hidden; /* revealed once the font is ready */
+    }
+
+    #stage.is-ready {
+      visibility: visible;
+    }
+
+    .riddle {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 0 14px;
+    }
+
+    .stanza {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .verse {
+      font-size: 15px;
+      line-height: 1.55;
+      white-space: nowrap; /* line breaks are authored, never computed */
+      text-align: left;
+      letter-spacing: 0;
+      word-spacing: 0;
+    }
+  </style>
+</head>
+<body>
+  <main id="stage">
+    <article class="riddle">
+      <div class="stanza">
+        <p class="verse">Tra Euclide e Zenone si smarrisce il Bagliore,</p>
+        <p class="verse">chi insegue una meta non sempre ne conosce il valore.</p>
+        <p class="verse">Un punto non ha forma, né peso, né età,</p>
+        <p class="verse">ma sa più di mille mappe dove il viaggio finirà.</p>
+      </div>
+      <div class="stanza">
+        <p class="verse">Non cercar tra le stelle la giusta dirEzione,</p>
+        <p class="verse">né fidarti del caso o della proporzione.</p>
+        <p class="verse">La distanza si accorcia, ma nulla si muove,</p>
+        <p class="verse">e il segreto si cela là dove la quiete si trAsforma.</p>
+      </div>
+      <div class="stanza">
+        <p class="verse">Tra ciò che è ordinario e ciò che appare banale,</p>
+        <p class="verse">si nasconde una chiave dal volto normale.</p>
+        <p class="verse">Non correggere tutto ciò che sembra imperfeCto,</p>
+        <p class="verse">talvolta l'errore rivela il concetto.</p>
+      </div>
+      <div class="stanza">
+        <p class="verse">Trova chi rimane, pur sapendo chi arriva,</p>
+        <p class="verse">e segui la traccia che nel silenzio si mOstra viva.</p>
+        <p class="verse">La prima risposta non chiude il cammino,</p>
+        <p class="verse">ma indica il custode che attende vicino.</p>
+      </div>
+      <div class="stanza">
+        <p class="verse">Non cercare la meta, né il suo confine,</p>
+        <p class="verse">cerca chi ne conosce le coordinate fiNali.</p>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const STAGE_WIDTH = 390;
+    const STAGE_HEIGHT = 844;
+
+    const stage = document.getElementById("stage");
+
+    // Layout viewport size: stable against pinch-zoom, unlike visualViewport
+    function computeStageScale() {
+      const viewportWidth = document.documentElement.clientWidth;
+      const viewportHeight = document.documentElement.clientHeight;
+      return Math.min(viewportWidth / STAGE_WIDTH, viewportHeight / STAGE_HEIGHT);
+    }
+
+    function fitStage() {
+      document.documentElement.style.setProperty("--stage-scale", computeStageScale());
+    }
+
+    window.addEventListener("resize", fitStage);
+    window.addEventListener("orientationchange", fitStage);
+    fitStage();
+
+    document.fonts.ready.then(() => stage.classList.add("is-ready"));
+  </script>
+</body>
+</html>
